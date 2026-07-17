@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tejer · Aprende crochet, reto a reto</title>
+<meta name="description" content="Ruta gamificada para aprender crochet desde cero en Medellín: niveles, retos e insignias." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="row">
+      <div class="brand"><span class="dot">🧶</span> Tejer</div>
+      <div class="spacer"></div>
+      <div class="xp-ring">
+        <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+          <circle cx="19" cy="19" r="15" fill="none" stroke="#F1E4DB" stroke-width="5"/>
+          <circle id="xpArc" cx="19" cy="19" r="15" fill="none" stroke="#D6336C" stroke-width="5"
+                  stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="94.2"
+                  transform="rotate(-90 19 19)"/>
+        </svg>
+        <div class="t"><b id="rango">Novata</b><span id="xpText">0 XP</span></div>
+      </div>
+      <div class="streak" title="Días seguidos tejiendo">🔥 <span id="streak">0</span></div>
+      <button class="authbtn" id="authBtn" hidden title="Guardar progreso en la nube">☁︎</button>
+    </div>
+  </div>
+
+  <!-- Modal de sesión -->
+  <div class="modal" id="authModal" hidden>
+    <div class="modal-card">
+      <button class="modal-x" id="authClose" aria-label="Cerrar">✕</button>
+      <div id="authView">
+        <div class="modal-em">☁️</div>
+        <h3>Guarda tu progreso</h3>
+        <p>Entra o crea tu cuenta. Tu avance te sigue en el celular y el PC.</p>
+        <input id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" />
+        <input id="authPass" type="password" autocomplete="current-password" placeholder="Contraseña (mín. 6)" />
+        <button class="btn btn-primary authfull" id="authSignin"><span>Entrar</span> <span class="ic">→</span></button>
+        <button class="linkbtn" id="authSignup">No tengo cuenta · Crear una</button>
+        <div class="auth-msg" id="authMsg"></div>
+      </div>
+      <div id="userView" hidden>
+        <div class="modal-em">✅</div>
+        <h3>Sesión iniciada</h3>
+        <p>Tu progreso se guarda en la nube como <b id="userEmail"></b>. Puedes entrar con este mismo correo en cualquier dispositivo.</p>
+        <button class="btn btn-ghost authfull" id="authOut">Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero wrap">
+    <span class="eyebrow">🧵 Tu ruta de crochet · Medellín</span>
+    <h1>Aprende crochet, <em>reto a reto</em></h1>
+    <p class="sub">De cero a tu primera pieza vendible. Sin afán, con videos, retos e insignias que vas ganando.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" id="ctaStart" href="#camino">Empezar ahora <span class="ic">→</span></a>
+      <a class="btn btn-ghost" href="#recursos">Ver recursos</a>
+    </div>
+
+    <div class="progress-card reveal">
+      <div class="top">Tu progreso <span id="progText">0 / 0</span></div>
+      <div class="bar"><i id="progFill"></i></div>
+    </div>
+  </header>
+
+  <!-- Camino de niveles -->
+  <main>
+    <section class="section wrap" id="camino">
+      <div class="head reveal">
+        <h2>El camino</h2>
+        <p>Seis niveles. Completa las lecciones y el reto de cada uno para desbloquear el siguiente y ganar su insignia.</p>
+      </div>
+      <div class="path" id="path"><!-- render por app.js --></div>
+    </section>
+
+    <!-- Insignias -->
+    <section class="section wrap" id="insignias">
+      <div class="head reveal">
+        <h2>Tus insignias</h2>
+        <p>Cada nivel superado suma un sticker a tu colección.</p>
+      </div>
+      <div class="badges reveal" id="badges"><!-- render por app.js --></div>
+    </section>
+
+    <!-- Recursos Medellín -->
+    <section class="section wrap" id="recursos">
+      <div class="head reveal">
+        <h2>Recursos para aprender</h2>
+        <p>Cursos completos gratis, más dónde conseguir materiales y aprender en persona en Medellín.</p>
+      </div>
+      <div class="courses reveal">
+        <div class="courses-title">🎬 Cursos completos · 100% gratis</div>
+        <div class="course-list" id="cursos"></div>
+      </div>
+      <div class="res-grid reveal">
+        <div class="res-col">
+          <h3>🧶 Insumos</h3>
+          <div id="resInsumos"></div>
+        </div>
+        <div class="res-col">
+          <h3>🎓 Talleres</h3>
+          <div id="resTalleres"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meta / negocio -->
+    <section class="section wrap">
+      <div class="meta-band reveal">
+        <h2>¿Para qué todo esto?</h2>
+        <p>Aprender es solo la mitad. La otra mitad es venderlo. Dos formas de que el crochet te dé plata:</p>
+        <div class="meta-cols">
+          <div class="m"><b>🛍️ Productos</b><span>Scrunchies, bolsos y tops por Instagram, WhatsApp y ferias.</span></div>
+          <div class="m"><b>📄 Patrones PDF</b><span>Se crean una vez y se venden infinito. Etsy / Ravelry.</span></div>
+          <div class="m"><b>📈 Contenido</b><span>Muestra tu proceso en Pinterest y TikTok para atraer clientes.</span></div>
+        </div>
+        <a class="link" href="panel.html">Ver el radar de tendencias y oportunidades →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="flinks">
+      <a class="btn btn-ghost" href="panel.html" style="padding:9px 16px;font-size:13px">📊 Panel: tendencias &amp; oportunidades</a>
+    </div>
+    <div>Hecho con cariño para que aprendas a tu ritmo · tu progreso se guarda en este dispositivo</div>
+    <div style="margin-top:14px"><button class="reset" id="resetBtn">Reiniciar progreso</button></div>
+  </footer>
+
+  <div class="toast" id="toast"><span class="em">🎉</span> <span id="toastMsg"></span></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

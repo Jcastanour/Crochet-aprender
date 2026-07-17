@@ -1,0 +1,18 @@
+# --- Herramientas / andamiaje de agentes (NO son parte del sitio) ---
+.claude/
+.agents/
+.codex/
+.impeccable/
+skills-lock.json
+
+# --- Documentos privados (no deben quedar públicos) ---
+PLAN-CROCHET.md
+
+# --- Sistema / temporales ---
+.DS_Store
+*.log
+node_modules/
+_verify.html
+_measure.html
+_authtest.html
+scratchpad/

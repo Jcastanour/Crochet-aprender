@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Emprende · Panel en vivo</title>
+<style>
+  :root{
+    --bg:#0e0f13; --bg2:#15171e; --card:#191c24; --card2:#1f232d;
+    --line:#2a2f3a; --txt:#e9ecf2; --mut:#9aa3b2; --mut2:#6b7382;
+    --pink:#ff5d8f; --pink2:#ff8fb0; --orange:#ff7a3c;
+    --green:#37d39b; --green2:#1f6f56; --blue:#5db4ff; --yel:#ffd166;
+    --rad:16px; --sh:0 6px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1a1330 0,transparent 60%),radial-gradient(1000px 500px at -10% 0,#0f2430 0,transparent 55%),var(--bg);color:var(--txt);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 18px 80px}
+  header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--pink),var(--orange));display:grid;place-items:center;font-size:22px;box-shadow:var(--sh)}
+  .brand h1{font-size:19px;margin:0;letter-spacing:.2px}
+  .brand p{margin:0;color:var(--mut);font-size:12.5px}
+  .tabs{display:flex;gap:8px;background:var(--bg2);padding:6px;border-radius:14px;border:1px solid var(--line)}
+  .tab{border:0;background:transparent;color:var(--mut);padding:9px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:.15s}
+  .tab.active{color:#fff}
+  .tab[data-tab="crochet"].active{background:linear-gradient(135deg,var(--pink),var(--orange))}
+  .tab[data-tab="ambiental"].active{background:linear-gradient(135deg,var(--green),#2b9d78)}
+  .panel{display:none;animation:fade .25s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .lead{color:var(--mut);margin:14px 2px 20px;font-size:14px}
+  .lead b{color:var(--txt)}
+  h2.sec{font-size:15px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mut2);margin:28px 2px 12px;font-weight:700}
+  .grid{display:grid;gap:14px}
+  .g3{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .g2{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--rad);padding:16px;box-shadow:var(--sh)}
+  .card .k{font-size:12px;color:var(--mut2);text-transform:uppercase;letter-spacing:.6px}
+  .card h3{margin:2px 0 6px;font-size:16px}
+  .card p{margin:0;color:var(--mut);font-size:13.5px}
+  .pill{display:inline-block;background:#2a1622;color:var(--pink2);border:1px solid #47263a;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;margin:4px 6px 0 0}
+  .pill.hot{background:#2a1b12;color:#ffb08a;border-color:#4a2f1e}
+  .price{font-weight:800;font-size:16px;color:var(--yel)}
+  .swatches{display:flex;flex-wrap:wrap;gap:10px}
+  .sw{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px}
+  .dot{width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+  .layers{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .layer{border-radius:var(--rad);padding:18px;border:1px solid var(--line)}
+  .layer.now{background:linear-gradient(180deg,#241722,#1c1620)}
+  .layer.scale{background:linear-gradient(180deg,#132018,#141c19);border-color:#22412f}
+  .layer h3{margin:0 0 4px;font-size:17px}
+  .layer .big{font-size:22px;font-weight:800;margin:8px 0 2px}
+  .layer.scale .big{color:var(--green)}
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);color:var(--txt);padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:600;font-size:13.5px;cursor:pointer;transition:.15s}
+  .btn:hover{border-color:var(--pink);transform:translateY(-1px)}
+  .btn.g:hover{border-color:var(--green)}
+  /* ambiental */
+  .controls{background:var(--bg2);border:1px solid var(--line);border-radius:var(--rad);padding:14px;margin-bottom:16px}
+  .searchrow{display:flex;gap:10px;flex-wrap:wrap}
+  .searchrow input{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);color:var(--txt);padding:11px 14px;border-radius:12px;font-size:14px;outline:none}
+  .searchrow input:focus{border-color:var(--green)}
+  .go{background:linear-gradient(135deg,var(--green),#2b9d78);border:0;color:#04120c;font-weight:800;padding:11px 20px;border-radius:12px;cursor:pointer;font-size:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{background:var(--card);border:1px solid var(--line);color:var(--mut);padding:6px 12px;border-radius:999px;font-size:12.5px;cursor:pointer;transition:.15s}
+  .chip:hover{color:var(--txt);border-color:var(--green)}
+  .toggles{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mut)}
+  .toggles label{display:flex;align-items:center;gap:7px;cursor:pointer}
+  .toggles select{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:6px 10px;border-radius:10px;font-size:13px;cursor:pointer;outline:none}
+  .toggles select:focus{border-color:var(--green)}
+  .status{color:var(--mut);font-size:13px;margin:6px 2px 14px}
+  .op{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-left:3px solid var(--green);border-radius:14px;padding:15px 16px;margin-bottom:12px}
+  .op .top2{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+  .op .ent{font-weight:700;font-size:14.5px}
+  .op .loc{color:var(--mut2);font-size:12.5px}
+  .op .obj{color:var(--mut);font-size:13.5px;margin:8px 0 10px}
+  .op .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .tag{font-size:11.5px;background:#12211a;border:1px solid #234;color:var(--green);padding:3px 9px;border-radius:999px}
+  .tag.v{background:#241f10;border-color:#4a3f1e;color:var(--yel)}
+  .tag.m{background:#1a1d28;border-color:#2c3140;color:var(--blue)}
+  .op a.ver{margin-left:auto;color:var(--blue);font-weight:600;font-size:13px;text-decoration:none;white-space:nowrap}
+  .op a.ver:hover{text-decoration:underline}
+  mark{background:transparent;color:var(--green);font-weight:700}
+  .empty{text-align:center;color:var(--mut2);padding:40px 20px}
+  .spin{width:30px;height:30px;border:3px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:sp 1s linear infinite;margin:30px auto}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .foot{color:var(--mut2);font-size:12px;text-align:center;margin-top:30px}
+  .note{background:#141a24;border:1px solid #22303f;color:var(--mut);border-radius:12px;padding:12px 14px;font-size:12.5px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">🧶</div>
+      <div>
+        <h1>Emprende · Panel en vivo</h1>
+        <p>Crochet primero · Ambiental en paralelo</p>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="crochet">🧶 Crochet</button>
+      <button class="tab" data-tab="ambiental">🌱 Ambiental</button>
+    </div>
+  </header>
+
+  <!-- ================= CROCHET ================= -->
+  <section class="panel active" id="crochet">
+    <p class="lead">Lo que <b>se vende ahora</b> y hacia dónde va la tendencia 2026. Empieza por acá: inversión baja, disfrutas hacerlo, y la capa de <b>patrones digitales</b> escala. Datos de Etsy / Pinterest / TikTok (jul 2026).</p>
+
+    <h2 class="sec">Qué se vende ahora · best-sellers</h2>
+    <div class="grid g3" id="cro-products"></div>
+
+    <h2 class="sec">Tendencias 2026 · ella ya está alineada</h2>
+    <div class="grid g2" id="cro-trends"></div>
+
+    <h2 class="sec">Colores del año</h2>
+    <div class="swatches" id="cro-colors"></div>
+
+    <h2 class="sec">Las dos capas del negocio</h2>
+    <div class="layers">
+      <div class="layer now">
+        <div class="k" style="color:var(--pink2);font-size:12px">CAPA 1 · CAJA INMEDIATA</div>
+        <h3>Productos terminados</h3>
+        <p style="color:var(--mut)">Vender por Instagram / WhatsApp / ferias en Medellín. Rápido, pero es tiempo-por-dinero.</p>
+        <div class="big">$ ya mismo</div>
+        <p style="color:var(--mut2);font-size:12.5px">Scrunchies y accesorios = alta ganancia y recompra. Bolsos statement = ticket alto.</p>
+      </div>
+      <div class="layer scale">
+        <div class="k" style="color:var(--green);font-size:12px">CAPA 2 · LA QUE ESCALA</div>
+        <h3>Patrones digitales (PDF)</h3>
+        <p style="color:var(--mut)">Se crea una vez y se vende infinito. Margen >90%, sin inventario. Etsy / Ravelry / Payhip.</p>
+        <div class="big">US$1.000–3.000 / mes</div>
+        <p style="color:var(--mut2);font-size:12.5px">Realista en 6–12 meses. Patrones a US$4–12. Consejo: traducirlos al inglés. Ingreso sin salir de casa.</p>
+      </div>
+    </div>
+
+    <h2 class="sec">Explorar en vivo</h2>
+    <div class="links">
+      <a class="btn" target="_blank" rel="noopener" href="https://etsyhunt.com/best-etsy-crochet">🔎 Best-sellers Etsy (EtsyHunt)</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.etsy.com/market/best_selling_crochet_patterns">🛍️ Patrones top en Etsy</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://co.pinterest.com/search/pins/?q=crochet%202026">📌 Tendencias en Pinterest</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.tiktok.com/discover/crochet-trends-2026">🎬 #crochet en TikTok</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.ravelry.com/patterns/search#craft=crochet&sort=projects">🧵 Ravelry (patrones)</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://payhip.com/blog/how-to-sell-crochet-patterns/">💡 Cómo vender patrones (Payhip)</a>
+    </div>
+    <div class="note">Este panel arranca con datos curados de la investigación. Cuando quieras, le conectamos fuentes automáticas (Etsy/Pinterest) o lo pasamos a Vite/React para algo más grande.</div>
+  </section>
+
+  <!-- ================= AMBIENTAL ================= -->
+  <section class="panel" id="ambiental">
+    <p class="lead">Contratos públicos <b>en vivo</b> desde la API de <b>SECOP / Colombia Compra</b> (datos.gov.co). Aquí está el trabajo <b>por proyecto</b> ambiental: valoración, monitoreo, residuos, componente ambiental. Filtra y explora con ella.</p>
+
+    <div class="controls">
+      <div class="searchrow">
+        <input id="q" type="text" placeholder="Buscar (ej: valoración ambiental, monitoreo, residuos…)" value="ambiental" />
+        <button class="go" id="buscar">Buscar</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="toggles">
+        <label>📍 Zona
+          <select id="zona">
+            <option value="medellin" selected>Medellín</option>
+            <option value="aburra">Valle de Aburrá</option>
+            <option value="antioquia">Antioquia</option>
+            <option value="colombia">Todo Colombia</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="abiertos" /> Solo procesos abiertos</label>
+        <label><input type="checkbox" id="orden" checked /> Más recientes primero</label>
+      </div>
+    </div>
+    <div class="note" style="margin:0 0 16px">ℹ️ SECOP = <b>compras del sector público</b> (alcaldías, gobernación, CAR/Cornare, EPM/EDU, universidades públicas…). No aparecen contratos entre privados; sí las <b>consultoras que ganan</b> como proveedores. La demanda privada (consultoras que subcontratan, PyMEs, gigs) se trabaja aparte.</div>
+
+    <div class="status" id="status"></div>
+    <div id="resultados"></div>
+
+    <h2 class="sec">🌐 Frente privado · freelance &amp; empleo</h2>
+    <p class="lead" style="margin:0 0 12px">SECOP es público. Aquí está la demanda <b>privada y freelance</b> de ing. ambiental. Cada botón abre la búsqueda ya filtrada con <b>la palabra que escribiste arriba</b> (o cámbiala por "ingeniero ambiental", "huella de carbono", etc.).</p>
+    <div style="color:var(--mut2);font-size:12px;margin:0 2px 8px">Freelance (pagan en USD)</div>
+    <div class="links" id="free-freelance"></div>
+    <div style="color:var(--mut2);font-size:12px;margin:16px 2px 8px">Empleo Colombia (medio tiempo / remoto)</div>
+    <div class="links" id="free-empleo"></div>
+  </section>
+
+  <div class="foot">Hecho para el emprendimiento de ella · Juan Pablo apoya lo técnico · Panel local, datos de SECOP en tiempo real</div>
+</div>
+
+<script>
+/* ---------- CROCHET: datos curados de la investigación ---------- */
+const products = [
+  {k:'#1 en Etsy',n:'Artículos de bebé',p:'US$9–30',t:'gorritos/booties · 1–2 h · demanda todo el año'},
+  {k:'Patrón #1',n:'Amigurumi (tortuga)',p:'US$4–12',t:'apto principiantes · patrón PDF que escala'},
+  {k:'Top verano',n:'Bolsos / beach totes',p:'US$35–75',t:'personalizados venden más (70%)'},
+  {k:'Recompra',n:'Scrunchies & accesorios',p:'alta ganancia',t:'baratos, rápidos, foto bonita → recompra'},
+  {k:'Moda',n:'Tops tank / bucket hats',p:'US$25–60',t:'temporada cálida, muy pedidos'},
+  {k:'Ticket alto',n:'Cárdigans / co-ord sets',p:'US$60–140',t:'tendencia fuerte 2026'},
+];
+const trends = [
+  {n:'Cárdigans de red / open-work',d:'Lace y mesh dominan — igual que tu cárdigan amarillo.'},
+  {n:'Granny squares en colores vivos',d:'Reinventados, en bolsos y prendas oversized.'},
+  {n:'Bolsos statement',d:'Con contraste de color — como tu bolso rosa/naranja.'},
+  {n:'Co-ord sets & ponchos',d:'Conjuntos tejidos y ponchos, predichos como tendencia del año.'},
+];
+const colors = [
+  {n:'Lima',c:'#b6e02a'},{n:'Esmeralda',c:'#1fa971'},{n:'Chartreuse',c:'#d6e34a'},
+  {n:'Amarillo mantequilla',c:'#f7dd7f'},{n:'Azul hielo',c:'#bfe3f0'},{n:'Rosa/coral',c:'#ff8fb0'},
+];
+const el = (h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+document.getElementById('cro-products').append(...products.map(x=>el(
+  `<div class="card"><div class="k">${x.k}</div><h3>${x.n}</h3><div class="price">${x.p}</div><p style="margin-top:6px">${x.t}</p></div>`)));
+document.getElementById('cro-trends').append(...trends.map(x=>el(
+  `<div class="card"><h3>${x.n}</h3><p>${x.d}</p></div>`)));
+document.getElementById('cro-colors').append(...colors.map(x=>el(
+  `<div class="sw"><span class="dot" style="background:${x.c}"></span>${x.n}</div>`)));
+
+/* ---------- TABS ---------- */
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById(b.dataset.tab).classList.add('active');
+  if(b.dataset.tab==='ambiental' && !ambientalCargado){ buscar(); }
+});
+
+/* ---------- AMBIENTAL: SECOP en vivo ---------- */
+const API = 'https://www.datos.gov.co/resource/p6dx-8zbt.json';
+const KEYWORDS = ['valoración ambiental','monitoreo','residuos','vertimientos','contaminación','huella de carbono','sostenibilidad','plan de manejo ambiental','impacto ambiental'];
+const HIGHLIGHT = ['ambient','valorac','monitore','residuo','vertimiento','contaminac','carbono','sostenib','impacto','manejo'];
+let ambientalCargado = false;
+
+const chipsBox = document.getElementById('chips');
+KEYWORDS.forEach(k=>{const c=el(`<span class="chip">${k}</span>`);c.onclick=()=>{document.getElementById('q').value=k;buscar();};chipsBox.append(c);});
+
+const fmtCOP = (v)=>{const n=Number(v);if(!n||n<=0)return null;return '$'+n.toLocaleString('es-CO')+' COP';};
+const fmtFecha = (f)=>{if(!f)return '';try{return new Date(f).toLocaleDateString('es-CO',{year:'numeric',month:'short',day:'numeric'});}catch(e){return ''}};
+const esc = (s)=>(s||'').replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+function hl(s){s=esc(s);HIGHLIGHT.forEach(w=>{s=s.replace(new RegExp('('+w+'[a-zñáéíóú]*)','gi'),'<mark>$1</mark>');});return s;}
+
+async function buscar(){
+  ambientalCargado = true;
+  const q = document.getElementById('q').value.trim() || 'ambiental';
+  const status = document.getElementById('status');
+  const cont = document.getElementById('resultados');
+  cont.innerHTML = '<div class="spin"></div>';
+  status.textContent = 'Consultando SECOP en vivo…';
+
+  const where = [];
+  const zona = document.getElementById('zona').value;
+  const ABURRA = ['Medellín','Bello','Itagüí','Envigado','Sabaneta','La Estrella','Caldas','Copacabana','Girardota','Barbosa'];
+  if(zona==='medellin') where.push("ciudad_entidad='Medellín'");
+  else if(zona==='aburra') where.push('ciudad_entidad in ('+ABURRA.map(c=>"'"+c+"'").join(',')+')');
+  else if(zona==='antioquia') where.push("departamento_entidad='Antioquia'");
+  if(document.getElementById('abiertos').checked) where.push("estado_de_apertura_del_proceso='Abierto'");
+  const params = new URLSearchParams();
+  params.set('$q', q);
+  params.set('$limit','60');
+  if(document.getElementById('orden').checked) params.set('$order','fecha_de_publicacion_del DESC');
+  if(where.length) params.set('$where', where.join(' AND '));
+
+  try{
+    const r = await fetch(API+'?'+params.toString());
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const data = await r.json();
+    render(data, q);
+  }catch(e){
+    status.textContent = '';
+    cont.innerHTML = `<div class="empty">No se pudo cargar SECOP ahora mismo (${esc(e.message)}).<br/>
+      Reintenta, o ábrelo directo en <a class="btn g" target="_blank" rel="noopener" href="https://www.colombiacompra.gov.co/secop-ii">SECOP II</a></div>`;
+  }
+}
+
+function render(data, q){
+  const status = document.getElementById('status');
+  const cont = document.getElementById('resultados');
+  if(!data.length){
+    status.textContent='';
+    cont.innerHTML = `<div class="empty">Sin resultados para “${esc(q)}”. Prueba otra palabra o quita filtros.</div>`;
+    return;
+  }
+  status.innerHTML = `<b>${data.length}</b> procesos encontrados para “${esc(q)}” · datos de SECOP en vivo`;
+  cont.innerHTML='';
+  data.forEach(x=>{
+    const ent = x.entidad || 'Entidad no definida';
+    const loc = [x.ciudad_entidad,x.departamento_entidad].filter(Boolean).join(', ');
+    const obj = x.descripci_n_del_procedimiento || x.nombre_del_procedimiento || 'Sin descripción';
+    const valor = fmtCOP(x.precio_base);
+    const modal = x.modalidad_de_contratacion;
+    const estado = x.estado_del_procedimiento || x.estado_de_apertura_del_proceso;
+    const fecha = fmtFecha(x.fecha_de_publicacion_del);
+    const url = (x.urlproceso && x.urlproceso.url) ? x.urlproceso.url : null;
+    const card = el(`<div class="op">
+      <div class="top2">
+        <div><div class="ent">${esc(ent)}</div><div class="loc">${esc(loc)}${fecha?' · '+fecha:''}</div></div>
+        ${url?`<a class="ver" target="_blank" rel="noopener" href="${esc(url)}">Ver proceso ↗</a>`:''}
+      </div>
+      <div class="obj">${hl(obj.slice(0,320))}${obj.length>320?'…':''}</div>
+      <div class="meta">
+        ${estado?`<span class="tag">${esc(estado)}</span>`:''}
+        ${modal?`<span class="tag m">${esc(modal)}</span>`:''}
+        ${valor?`<span class="tag v">${valor}</span>`:''}
+      </div>
+    </div>`);
+    cont.append(card);
+  });
+}
+
+/* ---------- Frente privado: enlaces de búsqueda a plataformas ---------- */
+const PLAT = [
+  {g:'freelance', n:'🌎 Workana', url:q=>`https://www.workana.com/jobs?query=${q}`},
+  {g:'freelance', n:'🌎 Freelancer', url:q=>`https://www.freelancer.com/jobs/?keyword=${q}`},
+  {g:'freelance', n:'🌎 Upwork', url:q=>`https://www.upwork.com/nx/search/jobs/?q=${q}`},
+  {g:'freelance', n:'🎨 Fiverr · crear servicio', url:()=>`https://www.fiverr.com/start_selling`},
+  {g:'empleo', n:'💼 LinkedIn Jobs', url:q=>`https://www.linkedin.com/jobs/search/?keywords=${q}&location=Medell%C3%ADn%2C%20Antioquia`},
+  {g:'empleo', n:'🇨🇴 Computrabajo', url:()=>`https://co.computrabajo.com/trabajo-de-ingeniero-ambiental-en-medellin`},
+  {g:'empleo', n:'🇨🇴 elempleo', url:()=>`https://www.elempleo.com/co/ofertas-empleo/trabajo-ingeniero-ambiental`},
+  {g:'empleo', n:'🇨🇴 Indeed', url:q=>`https://co.indeed.com/jobs?q=${q}&l=Medell%C3%ADn`},
+  {g:'empleo', n:'🔎 Jooble', url:q=>`https://co.jooble.org/SearchResult?ukw=${q}`},
+];
+function buildFreelinks(){
+  const q = encodeURIComponent(document.getElementById('q').value.trim() || 'ingeniero ambiental');
+  ['freelance','empleo'].forEach(g=>{
+    const box = document.getElementById('free-'+g);
+    box.innerHTML='';
+    PLAT.filter(p=>p.g===g).forEach(p=>{
+      const a=el(`<a class="btn g" target="_blank" rel="noopener" href="${p.url(q)}">${p.n}</a>`);
+      box.append(a);
+    });
+  });
+}
+buildFreelinks();
+document.getElementById('q').addEventListener('input', buildFreelinks);
+
+document.getElementById('buscar').onclick = buscar;
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')buscar();});
+['zona','abiertos','orden'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{if(ambientalCargado)buscar();}));
+</script>
+</body>
+</html>
